@@ -1,0 +1,31 @@
+# Raw data are not redistributed: keep only the data README
+data/*
+!data/README.md
+*.csv
+
+# Notebook outputs written when re-running Track A
+tracka_outputs_final/
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local, private, and review material
+.env
+*.pdf
+*.zip
+*.pptx
+*.docx
+review/
+coauthor_review/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

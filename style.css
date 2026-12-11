@@ -1,0 +1,217 @@
+/* Research blog: Was 2015 Really a Structural Break in the NBA Small-Ball Revolution? */
+:root {
+  --bg: #fdfcf9;
+  --text: #222222;
+  --muted: #5a5a5a;
+  --rule: #e2ded6;
+  --tint: #f4f1ea;
+  --accent: #cc0033;       /* Rutgers scarlet: links, small accents */
+  --accent-dark: #9e0028;
+  --code-bg: #f3f1ec;
+  --measure: 44rem;
+  --wide: 62rem;
+  --serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  font-variant-numeric: lining-nums;
+}
+
+a { color: var(--accent); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover, a:focus { color: var(--accent-dark); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; padding: 0.5rem 1rem; }
+.skip-link:focus { left: 1rem; z-index: 10; }
+
+/* ---------- masthead ---------- */
+.masthead {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.masthead .course {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+.masthead h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  max-width: 48rem;
+  font-weight: 700;
+}
+.masthead .subtitle { font-style: italic; font-size: 1.3rem; color: var(--muted); margin: 0 0 1.25rem; }
+.masthead .byline { font-family: var(--sans); font-weight: 600; margin: 0; }
+.masthead .affiliation { font-family: var(--sans); color: var(--muted); margin: 0.15rem 0 0; font-size: 0.95rem; }
+
+/* ---------- layout ---------- */
+.layout { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+.sidebar { padding-top: 1.5rem; }
+.article { min-width: 0; padding-bottom: 3rem; }
+.article > section > p, .article > section > ul, .article > section > ol,
+.article > section > pre, .article > section > h2, .article > section > h3,
+.article > section > h4, .article > section > .math { max-width: var(--measure); }
+
+@media (min-width: 72rem) {
+  .layout {
+    max-width: 78rem;
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  .masthead { max-width: 78rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+  .masthead > * { margin-left: 18rem !important; }
+  .sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 2rem 0.5rem 2rem 0; }
+}
+
+/* ---------- table of contents ---------- */
+.toc { font-family: var(--sans); font-size: 0.9rem; line-height: 1.45; }
+.toc-title { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0.3rem 0; }
+.toc ol ol { padding-left: 0.85rem; margin: 0.2rem 0 0.4rem; border-left: 1px solid var(--rule); }
+.toc ol ol li { margin: 0.15rem 0; font-size: 0.85rem; }
+.toc a { color: var(--text); text-decoration: none; }
+.toc a:hover, .toc a:focus { color: var(--accent); text-decoration: underline; }
+@media (max-width: 71.99rem) {
+  .toc { border-bottom: 1px solid var(--rule); padding-bottom: 1rem; columns: 2 16rem; column-gap: 2rem; }
+  .toc > ol > li { break-inside: avoid; }
+}
+
+/* ---------- headings and text ---------- */
+.article h2 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 3rem 0 0.75rem;
+}
+.article section > h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.article h3 { font-size: 1.2rem; margin: 2.25rem 0 0.5rem; }
+.article h4 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; }
+.article p { margin: 0 0 1.1rem; hyphens: auto; }
+.article strong { font-weight: 700; }
+section[aria-labelledby="abstract"] p {
+  font-size: 1.06rem;
+  background: var(--tint);
+  padding: 1.1rem 1.3rem;
+  border-left: 3px solid var(--accent);
+}
+
+/* ---------- math and code ---------- */
+.math { overflow-x: auto; overflow-y: hidden; margin: 1rem 0 1.25rem; padding: 0.25rem 0; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 1rem 0 1.4rem;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* ---------- figures ---------- */
+figure { margin: 2rem 0; }
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+figcaption { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin-top: 0.6rem; max-width: var(--measure); }
+figcaption .label { font-weight: 700; color: var(--text); }
+figcaption .source { font-style: italic; }
+
+/* ---------- contextual photographs (illustrations, not data) ---------- */
+.photo { max-width: var(--measure); }
+.photo img { display: block; width: 100%; height: auto; }
+.photo-narrow { max-width: 26rem; }
+.photo-lead { margin: 0.5rem 0 2.5rem; }
+.photo .credit { display: block; font-size: 0.8rem; margin-top: 0.2rem; }
+
+/* ---------- tables ---------- */
+.table figcaption { margin: 0 0 0.6rem; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.86rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+thead th { border-bottom: 1px solid var(--text); font-weight: 600; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+td:not(:first-child) { white-space: nowrap; }
+#table-design td, #table-design td:not(:first-child) { white-space: normal; min-width: 12rem; }
+#table-design td:first-child { min-width: 8rem; font-weight: 600; }
+.table-note { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0 0; max-width: var(--measure); }
+
+/* ---------- references ---------- */
+.refs { padding-left: 0; list-style: none; font-size: 0.95rem; }
+.refs li { margin: 0 0 0.7rem; padding-left: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
+.refs li:target { background: #fbecef; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  body { font-size: 1.05rem; }
+  .masthead { padding-top: 2.25rem; }
+  .layout, .masthead, .site-footer { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .toc { columns: 1; }
+  table { font-size: 0.8rem; }
+}
+
+@media print {
+  .skip-link { display: none; }
+  body { background: #fff; font-size: 11pt; }
+  a { color: inherit; }
+}
+
+/* keep the label column readable when a wide table scrolls on narrow screens */
+.table-scroll th:first-child,
+.table-scroll td:first-child { min-width: 8.5rem; }
+
+/* long display equations scroll instead of being clipped on narrow screens */
+mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 0.2em 0; }
+
+/* print / PDF: nothing scrolls or clips, figures stay whole, pages are numbered */
+@media print {
+  @page { size: Letter; margin: 16mm 15mm 18mm;
+    @bottom-center { content: "Page " counter(page) " of " counter(pages); font-family: sans-serif; font-size: 9pt; color: #555; } }
+  .table-scroll { overflow: visible; }
+  table { font-size: 8pt; }
+  mjx-container[display="true"] { overflow: visible; }
+  pre { white-space: pre-wrap; word-break: break-word; }
+  figure, .photo, tr, pre, mjx-container[display="true"] { break-inside: avoid; }
+  h2, h3, figcaption.table-caption { break-after: avoid; }
+  .toc { break-after: page; }
+}
